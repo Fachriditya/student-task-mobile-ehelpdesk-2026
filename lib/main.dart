@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart'; // 1. IMPORT SUPABASE
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'package:helpdesk_app/core/theme/app_theme.dart';
 import 'package:helpdesk_app/features/auth/presentation/providers/auth_provider.dart';
@@ -23,14 +23,11 @@ import 'package:helpdesk_app/features/profile/presentation/pages/profile_page.da
 
 import 'package:helpdesk_app/features/dashboard/presentation/pages/admin_dashboard_page.dart';
 
-// 2. BUAT VARIABEL GLOBAL SUPABASE
 final supabase = Supabase.instance.client;
 
-// 3. TAMBAHKAN async KARENA INISIALISASI BUTUH WAKTU
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // 4. NYALAKAN MESIN SUPABASE SEBELUM runApp
   await Supabase.initialize(
     url: 'https://eqolyewomnpczprqqgnv.supabase.co',
     publishableKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVxb2x5ZXdvbW5wY3pwcnFxZ252Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMxNjU1MzksImV4cCI6MjA5ODc0MTUzOX0.imduS0o90apDADjfN8CVo_ZwZtbqhtFR11oh_aQqj2c',
@@ -61,8 +58,8 @@ class MyApp extends StatelessWidget {
       builder: (context, profileProvider, child) {
         return MaterialApp(
           title: 'Helpdesk App',
-          themeMode: profileProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light, // <-- Panggil tema terang di sini
-          darkTheme: AppTheme.darkTheme, // <-- Panggil tema gelap di sini
+          themeMode: profileProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light, 
+          darkTheme: AppTheme.darkTheme, 
           debugShowCheckedModeBanner: false,       
           initialRoute: '/',
           routes: {
@@ -71,18 +68,13 @@ class MyApp extends StatelessWidget {
             '/register': (context) => RegisterPage(),
             '/forgot-password': (context) => ForgotPasswordPage(),
             
-            // --- ROUTING HALAMAN UTAMA ---
-            // Asumsi: MainPage adalah halaman yang ada BottomNavigationBar-nya untuk User
             '/main': (context) => const MainPage(), 
             '/dashboard-user': (context) => const MainPage(), 
             
-            // --- ROUTING KHUSUS ROLE ---
             '/dashboard-admin': (context) => const AdminDashboardPage(), 
             
-            // Sementara kita arahkan Helpdesk ke MainPage dulu sebelum kita buat halamannya
             '/dashboard-helpdesk': (context) => const MainPage(), 
             
-            // --- ROUTING HALAMAN LAINNYA ---
             '/create-ticket': (context) => const CreateTicketPage(),
           },
         );
